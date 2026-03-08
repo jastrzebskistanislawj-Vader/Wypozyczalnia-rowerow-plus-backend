@@ -1,0 +1,65 @@
+GET http://localhost:3000
+token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE2NzUxOTAyNjIsImV4cCI6MTY3NjQ4NjI2MiwiYXVkIjoiNjNkOTVmZTgzZmIyMDJmMDRmMmVkOWRkIiwiaXNzIjoicGlja3VycGFnZS5jb20ifQ.7AfA05eGDg2jwpUjYNhMiGUYmqtgJAu97LP22ZM_SEc
+
+### Admin
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "adm@op.pl",
+    "password": "asd"
+}
+
+### Admin
+POST http://localhost:3000/bike/add
+token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE2NzUxOTEwNjIsImV4cCI6MTY3NjQ4NzA2MiwiYXVkIjoiNjNkNmZhYjJmY2JmY2IwNjNmMjliNTA0IiwiaXNzIjoicGlja3VycGFnZS5jb20ifQ.tpwbGgdaQzq0TPI4vgV2010M6OFI_ctpjcibZnT_2Ek
+Content-Type: application/json
+
+{
+    "bike":{
+        "code":"4566",
+        "name": "NewBike",
+        "type": "Man",
+        "model": "Mountain",
+        "status": "Ready to rent",
+        "info": "New not used bike"
+    }
+}
+
+### USER
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+    "email": "asd@op.pl",
+    "password": "asd"
+}
+
+###
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+    "fname": "stj",
+    "lname": "now",
+    "email": "qwe542@op.pl",
+    "password": "123",
+    "admin": "false"
+}
+
+###
+POST http://localhost:3000/auth/refresh-token
+Content-Type: application/json
+
+{
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE2NzUxOTA0ODgsImV4cCI6MTcwNjc0ODA4OCwiYXVkIjoiNjNkOTVmZTgzZmIyMDJmMDRmMmVkOWRkIiwiaXNzIjoicGlja3VycGFnZS5jb20ifQ.F_nD6qqxLOTbKxCvLfBh5tvTCOPdY_JlI6nB_ir1gTI"
+}
+
+
+###
+POST http://localhost:3000/auth/logout
+Content-Type: application/json
+
+{
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE2NzUxOTA0ODgsImV4cCI6MTcwNjc0ODA4OCwiYXVkIjoiNjNkOTVmZTgzZmIyMDJmMDRmMmVkOWRkIiwiaXNzIjoicGlja3VycGFnZS5jb20ifQ.F_nD6qqxLOTbKxCvLfBh5tvTCOPdY_JlI6nB_ir1gTI"
+}
